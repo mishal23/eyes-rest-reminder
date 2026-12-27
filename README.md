@@ -1,19 +1,34 @@
 # Eye Rest
 
-A tiny macOS reminder that prompts you every 30 minutes to rest your eyes for 30 seconds.
+A lightweight native macOS break reminder that blocks all screens every 30 minutes for a 30-second eye rest.
+
+## Features
+
+- **Full-screen overlay across all displays** — covers the menu bar, Dock, and full-screen apps with a calm, low-glare dark blur and animated countdown ring.
+- **Gentle completion chime** — plays a subtle sound when the 30 seconds are up so you can look away from the screen until it's over.
+- **Safe dismissal** — click **Skip** or press `Esc` twice within 2.5 seconds to dismiss (prevents accidental dismissal while staying meeting-friendly).
+- **Snooze 5 min** — defer a break for 5 minutes right from the overlay.
 
 ## Install
+
+Requires Xcode Command Line Tools (`swiftc`).
 
 ```sh
 ./install.sh
 ```
 
-macOS may ask you to allow notifications from Script Editor or osascript the first time it runs.
+## Test The Overlay
 
-## Test The Reminder
+Run a full 30-second break immediately:
 
 ```sh
 ./scripts/eye-rest.sh
+```
+
+Or test with a shorter countdown (e.g., 5 seconds):
+
+```sh
+./scripts/eye-rest.sh --duration 5
 ```
 
 ## Stop Reminders
@@ -24,6 +39,7 @@ macOS may ask you to allow notifications from Script Editor or osascript the fir
 
 ## How It Works
 
-- `scripts/eye-rest.sh` shows a notification and a dialog that automatically closes after 30 seconds.
-- `install.sh` copies the runnable script to `~/Library/Application Support/EyeRest/eye-rest.sh` and installs a user LaunchAgent at `~/Library/LaunchAgents/com.mishal.eyerest.plist`.
-- The LaunchAgent runs every `1800` seconds, which is 30 minutes.
+- `src/EyeRestOverlay.swift` is a zero-dependency native Swift (AppKit + SwiftUI) full-screen overlay binary.
+- `scripts/eye-rest.sh` launches the overlay, prevents overlapping instances, and handles 5-minute snoozes.
+- `install.sh` compiles the overlay to `~/Library/Application Support/EyeRest/eye-rest-overlay`, copies `eye-rest.sh`, and installs a user LaunchAgent at `~/Library/LaunchAgents/com.mishal.eyerest.plist`.
+- The LaunchAgent runs every `1800` seconds (30 minutes).
